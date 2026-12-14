@@ -1471,15 +1471,33 @@ body:has(.quiz[open]) {
   letter-spacing: 0.02em;
   color: var(--text);
 }
-.swipe-hint {
+.map-zoom-btn {
   display: none;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 196, 118, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 196, 118, 0.1);
   color: var(--gold);
-  font-size: 11.5px;
+  font:
+    600 11.5px 'JetBrains Mono Variable',
+    monospace;
   white-space: nowrap;
+  cursor: pointer;
+}
+.map-zoom-btn:hover {
+  background: rgba(255, 196, 118, 0.2);
 }
 @media (max-width: 780px) {
-  .swipe-hint {
-    display: inline;
+  .map-zoom-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+  .foundation-map.fit svg {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .foundation-map.zoomed svg {
+    min-width: 760px !important;
   }
 }
 .foundation-map > div:not(.map-head),

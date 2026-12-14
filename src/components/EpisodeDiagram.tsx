@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { part1Diagrams } from './diagrams/part1';
 import { part2Diagrams } from './diagrams/part2';
 import { part3Diagrams } from './diagrams/part3';
@@ -14,15 +14,21 @@ const allEpisodeDiagrams: Record<string, DiagramEntry[]> = {
 };
 
 export function EpisodeDiagram({ id, slot }: { id: string; slot: 0 | 1 }) {
+  const [zoomed, setZoomed] = useState(false);
   const entry = allEpisodeDiagrams[id]?.[slot];
   if (!entry) return null;
   return (
-    <figure className="foundation-map episode-map">
+    <figure className={'foundation-map episode-map' + (zoomed ? ' zoomed' : ' fit')}>
       <div className="map-head">
         <span>{entry.title}</span>
-        <span className="swipe-hint" aria-hidden="true">
-          Swipe to explore →
-        </span>
+        <button
+          type="button"
+          className="map-zoom-btn"
+          onClick={() => setZoomed((z) => !z)}
+          aria-pressed={zoomed}
+        >
+          {zoomed ? 'Fit view' : 'Zoom 1:1'}
+        </button>
       </div>
       <div className="map-scroll" tabIndex={0} role="region" aria-label={entry.title}>
         {entry.art}

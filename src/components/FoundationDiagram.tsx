@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { FoundationId } from '../data/foundationGuides';
 
 const brass = '#ffc476',
@@ -404,10 +404,22 @@ const diagrams = {
 } satisfies Record<FoundationId, { caption: string; art: ReactNode }>;
 
 export function FoundationDiagram({ id }: { id: FoundationId }) {
+  const [zoomed, setZoomed] = useState(false);
   const { caption, art } = diagrams[id];
   return (
-    <figure className="foundation-map">
-      <div tabIndex={0} role="region" aria-label="Signal flow">
+    <figure className={'foundation-map' + (zoomed ? ' zoomed' : ' fit')}>
+      <div className="map-head">
+        <span>Signal flow</span>
+        <button
+          type="button"
+          className="map-zoom-btn"
+          onClick={() => setZoomed((z) => !z)}
+          aria-pressed={zoomed}
+        >
+          {zoomed ? 'Fit view' : 'Zoom 1:1'}
+        </button>
+      </div>
+      <div className="map-scroll" tabIndex={0} role="region" aria-label="Signal flow">
         <svg viewBox="0 0 840 260" role="img" aria-labelledby="flow-title flow-description">
           <title id="flow-title">How It Fits Together</title>
           <defs>
