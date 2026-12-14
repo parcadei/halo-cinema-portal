@@ -18,9 +18,9 @@ export function EpisodeDiagram({ id, slot }: { id: string; slot: 0 | 1 }) {
   const entry = allEpisodeDiagrams[id]?.[slot];
   if (!entry) return null;
   return (
-    <figure className={'foundation-map episode-map' + (zoomed ? ' zoomed' : ' fit')}>
-      <div className="map-head">
-        <span>{entry.title}</span>
+    <figure className={'diagram-wrap' + (zoomed ? ' zoomed' : ' fit')}>
+      <div className="diagram-label-row">
+        <span className="diagram-title">{entry.title}</span>
         <button
           type="button"
           className="map-zoom-btn"
@@ -30,10 +30,12 @@ export function EpisodeDiagram({ id, slot }: { id: string; slot: 0 | 1 }) {
           {zoomed ? 'Fit view' : 'Zoom 1:1'}
         </button>
       </div>
-      <div className="map-scroll" tabIndex={0} role="region" aria-label={entry.title}>
-        {entry.art}
+      <div className="foundation-map">
+        <div className="map-scroll" tabIndex={0} role="region" aria-label={entry.title}>
+          {entry.art}
+        </div>
       </div>
-      <figcaption>{entry.caption}</figcaption>
+      <figcaption className="diagram-caption">{entry.caption}</figcaption>
     </figure>
   );
 }

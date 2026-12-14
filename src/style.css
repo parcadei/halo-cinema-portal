@@ -1447,29 +1447,36 @@ body:has(.quiz[open]) {
   background: #ffd091;
 }
 
-.foundation-map {
-  margin: 0;
-  overflow: hidden;
-  border: var(--line);
-  border-radius: 16px;
-  background: #10131a;
+.diagram-wrap {
+  margin: 26px 0 14px;
 }
-.episode-map {
-  margin: 24px 0 8px;
-}
-.map-head {
+.diagram-label-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 18px;
-  border-bottom: var(--line);
-  background: var(--raised);
+  margin-bottom: 10px;
+}
+.diagram-title {
   font:
     600 13px 'JetBrains Mono Variable',
     monospace;
-  letter-spacing: 0.02em;
-  color: var(--text);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.diagram-caption {
+  margin: 10px 2px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.foundation-map {
+  margin: 0;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: 14px;
+  background: #0b0e14;
 }
 .map-zoom-btn {
   display: none;
@@ -1492,11 +1499,11 @@ body:has(.quiz[open]) {
     display: inline-flex;
     align-items: center;
   }
-  .foundation-map.fit svg {
+  .diagram-wrap.fit svg {
     min-width: 0 !important;
     width: 100% !important;
   }
-  .foundation-map.zoomed svg {
+  .diagram-wrap.zoomed svg {
     min-width: 760px !important;
   }
 }

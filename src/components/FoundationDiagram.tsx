@@ -407,9 +407,9 @@ export function FoundationDiagram({ id }: { id: FoundationId }) {
   const [zoomed, setZoomed] = useState(false);
   const { caption, art } = diagrams[id];
   return (
-    <figure className={'foundation-map' + (zoomed ? ' zoomed' : ' fit')}>
-      <div className="map-head">
-        <span>Signal flow</span>
+    <figure className={'diagram-wrap' + (zoomed ? ' zoomed' : ' fit')}>
+      <div className="diagram-label-row">
+        <span className="diagram-title">Signal flow</span>
         <button
           type="button"
           className="map-zoom-btn"
@@ -419,18 +419,22 @@ export function FoundationDiagram({ id }: { id: FoundationId }) {
           {zoomed ? 'Fit view' : 'Zoom 1:1'}
         </button>
       </div>
-      <div className="map-scroll" tabIndex={0} role="region" aria-label="Signal flow">
-        <svg viewBox="0 0 840 260" role="img" aria-labelledby="flow-title flow-description">
-          <title id="flow-title">How It Fits Together</title>
-          <defs>
-            <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-              <path d="M0 0L6 3L0 6Z" fill="#a1adbf" />
-            </marker>
-          </defs>
-          {art}
-        </svg>
+      <div className="foundation-map">
+        <div className="map-scroll" tabIndex={0} role="region" aria-label="Signal flow">
+          <svg viewBox="0 0 840 260" role="img" aria-labelledby="flow-title flow-description">
+            <title id="flow-title">How It Fits Together</title>
+            <defs>
+              <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                <path d="M0 0L6 3L0 6Z" fill="#a1adbf" />
+              </marker>
+            </defs>
+            {art}
+          </svg>
+        </div>
       </div>
-      <figcaption id="flow-description">{caption}</figcaption>
+      <figcaption id="flow-description" className="diagram-caption">
+        {caption}
+      </figcaption>
     </figure>
   );
 }
