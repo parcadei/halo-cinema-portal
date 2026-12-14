@@ -1316,6 +1316,8 @@ body:has(.quiz[open]) {
   margin-inline: -5px;
 }
 .quiz {
+  margin: auto;
+  inset: 0;
   width: min(560px, 94vw);
   max-height: 94dvh;
   padding: clamp(20px, 3vw, 32px);
@@ -1378,6 +1380,9 @@ body:has(.quiz[open]) {
   outline: none;
 }
 .quiz-choice {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   width: 100%;
   border: 1px solid var(--control-edge);
   background: var(--control);
