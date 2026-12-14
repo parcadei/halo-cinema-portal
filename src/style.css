@@ -1454,8 +1454,38 @@ body:has(.quiz[open]) {
   border-radius: 16px;
   background: #10131a;
 }
-.foundation-map > div {
+.episode-map {
+  margin: 24px 0 8px;
+}
+.map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: var(--line);
+  background: var(--raised);
+  font:
+    600 13px 'JetBrains Mono Variable',
+    monospace;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.swipe-hint {
+  display: none;
+  color: var(--gold);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+@media (max-width: 780px) {
+  .swipe-hint {
+    display: inline;
+  }
+}
+.foundation-map > div:not(.map-head),
+.foundation-map .map-scroll {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background:
     radial-gradient(#293140 0.8px, transparent 1px) 0 0 / 16px 16px,
     #0b0e14;

@@ -18,6 +18,7 @@ import {
 import { episodes, foundations, type Episode } from './data/episodes';
 import { Player } from './components/Player';
 import { FoundationDiagram } from './components/FoundationDiagram';
+import { EpisodeDiagram } from './components/EpisodeDiagram';
 import { foundationGuides, type FoundationId } from './data/foundationGuides';
 import './style.css';
 
@@ -478,7 +479,7 @@ function benchmarkTone(cell: string, header: string, cells: string[]) {
     return 'success';
 }
 
-function WriteUp({ sections }: { sections: Section[] }) {
+function WriteUp({ sections, episodeId }: { sections: Section[]; episodeId?: string }) {
   return sections.map(({ heading, paragraphs, bullets, table }, index) => (
     <section key={heading} className="essay">
       <h3 id={'section-' + index}>{inline(heading)}</h3>
@@ -535,6 +536,8 @@ function WriteUp({ sections }: { sections: Section[] }) {
           ))}
         </ul>
       )}
+      {episodeId && index === 1 && <EpisodeDiagram id={episodeId} slot={0} />}
+      {episodeId && index === 3 && <EpisodeDiagram id={episodeId} slot={1} />}
     </section>
   ));
 }
@@ -620,7 +623,7 @@ function Watch({ episode: e, next }: { episode: Show; next: Show }) {
           </>
         ) : (
           <>
-            <WriteUp sections={e.sections} />
+            <WriteUp sections={e.sections} episodeId={e.id} />
             <h2>Verified results</h2>
             <Receipts episode={e} />
           </>
